@@ -74,6 +74,13 @@ export function App() {
       <Snow />
       <Lights />
       <Header t={t} lang={lang} setLang={setLang} onHome={() => go({ name: "landing" })} />
+      {PREVIEW && (
+        <p className="demo-note" role="note">
+          {lang === "fr"
+            ? "Mode démo : une conversation scénarisée, pas besoin de micro."
+            : "Demo mode: a scripted conversation, no microphone needed."}
+        </p>
+      )}
       {route.name === "landing" && <Landing t={t} lang={lang} config={config} onPick={(p) => go({ name: "table", persona: p })} />}
       {route.name === "table" && (
         <Table
@@ -250,7 +257,8 @@ function Table({
   onDone: (sceneId: string) => void;
   onBack: () => void;
 }) {
-  const pv = PREVIEW === "table";
+  // Any preview link is a click-through demo: the table always opens on the scripted conversation.
+  const pv = PREVIEW !== undefined && PREVIEW !== "spoiled" && PREVIEW !== "lovely";
   const [state, setState] = useState<VoiceState>(pv ? "live" : "idle");
   const [lines, setLines] = useState<TranscriptLine[]>(pv ? [...SCRIPTED_DEMO, ...SCRIPTED_DEMO, ...SCRIPTED_DEMO].slice(0, 11) : []);
   const [speaking, setSpeaking] = useState(pv);
@@ -323,6 +331,7 @@ function Table({
   }, [hintTick]);
 
   const finish = useCallback(async () => {
+    if (PREVIEW) return onDone("preview"); // demo: go straight to the scripted debrief
     call.current?.stop();
     if (!scene.current) return;
     setJudging(true);
@@ -672,7 +681,7 @@ function Report({
   onRetry: (persona: Persona, tryLine?: string) => void;
 }) {
   const [view, setView] = useState<SceneView | undefined>(
-    PREVIEW === "report" || PREVIEW === "debrief" ? previewFixture.full : undefined,
+    PREVIEW ? previewFixture.full : undefined,
   );
   const [err, setErr] = useState<string>();
 
