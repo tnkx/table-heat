@@ -6,7 +6,7 @@ Table Heat is a voice app for practising hard conversations. You sit down at a h
 
 You don't need to win the argument. You need to stay seated.
 
-**▶ Live demo: [table-heat.vercel.app](https://table-heat.vercel.app/)**: use Chrome and a headset, and allow the microphone. To click through the screens without talking, see [About the live demo](#about-the-live-demo).
+**▶ Live demo: [table-heat.vercel.app](https://table-heat.vercel.app/)**: a click-through of every screen with a scripted conversation, so no microphone is needed. See [About the live demo](#about-the-live-demo).
 
 Built from zero in one day at the [Launch Day Hackathon](https://luma.com/fg1lny5k), Paris, 28 November 2026.
 
@@ -42,8 +42,7 @@ English and French, switchable at any time.
 
 ## About the live demo
 
-[table-heat.vercel.app](https://table-heat.vercel.app/) runs the full app with live voice: the UI is served from Vercel's CDN and the API runs as one Vercel function (`scripts/build-vercel.mjs`). Each screen can also be opened with scripted data, no microphone needed:
-
+The hosted demo runs without an OpenAI key, so it opens **preview mode**: the real interface with a scripted conversation, scores and debrief. Live voice turns on by itself when a valid `OPENAI_API_KEY` is set (Vercel: the UI is served from the CDN and the API runs as one function, see `scripts/build-vercel.mjs`), or when you run it locally as below. Screens:
 
 - [`?preview=landing`](https://table-heat.vercel.app/?preview=landing): the scenario picker
 - [`?preview=table`](https://table-heat.vercel.app/?preview=table): a conversation in progress

@@ -44,7 +44,15 @@ export function App() {
   const t = STRINGS[lang];
 
   const refresh = useCallback(() => {
-    if (!PREVIEW) api.config().then(setConfig).catch(() => undefined);
+    if (!PREVIEW)
+      api
+        .config()
+        .then((c) => {
+          // No working voice on this deploy: open the scripted demo instead of a dead "Start" button.
+          if (!c.voice) location.replace("/?preview=landing");
+          else setConfig(c);
+        })
+        .catch(() => location.replace("/?preview=landing"));
   }, []);
   useEffect(refresh, [refresh]);
   useEffect(() => {

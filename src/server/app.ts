@@ -16,12 +16,31 @@ const visitorOf = (h: string | undefined) => (h && /^[A-Za-z0-9-]{8,64}$/.test(h
 
 app.get("/healthz", (c) => c.text("ok"));
 
-app.get("/api/config", (c) => {
+// Voice works only with an OpenAI key that can see the realtime model. Checked once per
+// instance with a free metadata call, so a wrong key falls back to the scripted demo.
+let voiceCheck: Promise<boolean> | undefined;
+function voiceReady(): Promise<boolean> {
+  if (!process.env.OPENAI_API_KEY) return Promise.resolve(false);
+  voiceCheck ??= fetch(`https://api.openai.com/v1/models/${REALTIME_MODEL}`, {
+    headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}` },
+  })
+    .then((r) => {
+      if (!r.ok) console.error(`voice check: OpenAI answered ${r.status}`);
+      return r.ok;
+    })
+    .catch(() => {
+      voiceCheck = undefined; // network blip: try again next time
+      return false;
+    });
+  return voiceCheck;
+}
+
+app.get("/api/config", async (c) => {
   const visitorId = visitorOf(c.req.header("x-visitor-id"));
   return c.json({
     personas: PERSONAS,
     unlocked: true,
-    voice: Boolean(process.env.OPENAI_API_KEY),
+    voice: await voiceReady(),
     budget: budget.status(),
     maxSceneSeconds: budget.MAX_SCENE_SECONDS,
     maxTurns: SCENE_TURNS,
