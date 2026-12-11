@@ -6,7 +6,8 @@ Table Heat is a voice app for practising hard conversations. You sit down at a h
 
 You don't need to win the argument. You need to stay seated.
 
-**▶ Live demo:** _link coming shortly_. It runs in preview mode; see [About the live demo](#about-the-live-demo).
+**▶ Live demo (click-through preview): [table-heat.vercel.app](https://table-heat.vercel.app/)**
+**🎙 Live voice version: [table-heat.onrender.com](https://table-heat.onrender.com/)**: use Chrome and a headset, and allow the microphone. The first visit can take up to a minute to wake the server. See [About the live demo](#about-the-live-demo).
 
 Built from zero in one day at the [Launch Day Hackathon](https://luma.com/fg1lny5k), Paris, 28 November 2026.
 
@@ -42,12 +43,17 @@ English and French, switchable at any time.
 
 ## About the live demo
 
-The hosted link is **preview mode**: the real interface with scripted fixture data, so jurors can click through every screen without a microphone or an API key. Live voice needs the server and an OpenAI key (see below). Useful links on the demo:
+There are two hosted versions:
 
-- `?preview=landing`: the scenario picker
-- `?preview=table`: a conversation in progress
-- `?preview=report`: the judge's scores
-- `?preview=debrief`: the full debrief
+- **[table-heat.vercel.app](https://table-heat.vercel.app/)** is **preview mode**: the real interface with scripted fixture data, so you can click through every screen without a microphone.
+- **[table-heat.onrender.com](https://table-heat.onrender.com/)** runs the full app with live voice, behind a spending cap. It's on a free server that sleeps when idle, so the first load can take up to a minute.
+
+Useful preview links:
+
+- [`?preview=landing`](https://table-heat.vercel.app/?preview=landing): the scenario picker
+- [`?preview=table`](https://table-heat.vercel.app/?preview=table): a conversation in progress
+- [`?preview=report`](https://table-heat.vercel.app/?preview=report): the judge's scores
+- [`?preview=debrief`](https://table-heat.vercel.app/?preview=debrief): the full debrief
 
 ## Run it locally (full voice)
 
