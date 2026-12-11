@@ -1,5 +1,7 @@
 # Table Heat
 
+[![▶ Try the live demo](https://img.shields.io/badge/%E2%96%B6%20Try%20the%20live%20demo-table--heat.vercel.app-c8102e?style=for-the-badge)](https://table-heat.vercel.app/)
+
 **Survive the relative who will not drop it.**
 
 Table Heat is a voice app for practising hard conversations. You sit down at a holiday dinner with an AI relative who keeps asking the question you don't want to answer: *"So… still no real job?"*, *"When are you having kids?"*. You answer out loud. A live coach suggests your next move. Then a separate AI judge scores how well you held your line while staying kind.
