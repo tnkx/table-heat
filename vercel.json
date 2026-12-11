@@ -1,0 +1,13 @@
+{
+  "buildCommand": "npx vite build",
+  "outputDirectory": "dist/public",
+  "installCommand": "npm ci",
+  "redirects": [
+    {
+      "source": "/",
+      "missing": [{ "type": "query", "key": "preview" }],
+      "destination": "/?preview=landing",
+      "permanent": false
+    }
+  ]
+}

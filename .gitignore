@@ -1,0 +1,34 @@
+# Secrets — never commit these
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# Build / framework output (regenerable)
+.next/
+dist/
+build/
+out/
+coverage/
+.turbo/
+.cache/
+
+# OS / editor
+.DS_Store
+*.log
+.idea/
+.vscode/
+*.swp
+
+# Docker leftovers
+*.tar
+
+# Local runtime data (sessions, spend ledger)
+.data/

@@ -1,0 +1,24 @@
+{
+  "mamie_jeanne": {
+    "image": "webp",
+    "video": "mp4",
+    "videoMoods": [
+      "angry",
+      "unhappy",
+      "neutral",
+      "happy"
+    ]
+  },
+  "papi_gerard": {
+    "image": "webp"
+  },
+  "oncle_marc": {
+    "image": "webp"
+  },
+  "maman_sylvie": {
+    "image": "webp"
+  },
+  "cousin_lea": {
+    "image": "webp"
+  }
+}
