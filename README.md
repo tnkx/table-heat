@@ -6,9 +6,7 @@ Table Heat is a voice app for practising hard conversations. You sit down at a h
 
 You don't need to win the argument. You need to stay seated.
 
-**▶ Live demo (click-through preview): [table-heat.vercel.app](https://table-heat.vercel.app/)**
-
-**🎙 Live voice version: [table-heat.onrender.com](https://table-heat.onrender.com/)**: use Chrome and a headset, and allow the microphone. The first visit can take up to a minute to wake the server. See [About the live demo](#about-the-live-demo).
+**▶ Live demo: [table-heat.vercel.app](https://table-heat.vercel.app/)**: use Chrome and a headset, and allow the microphone. To click through the screens without talking, see [About the live demo](#about-the-live-demo).
 
 Built from zero in one day at the [Launch Day Hackathon](https://luma.com/fg1lny5k), Paris, 28 November 2026.
 
@@ -44,12 +42,8 @@ English and French, switchable at any time.
 
 ## About the live demo
 
-There are two hosted versions:
+[table-heat.vercel.app](https://table-heat.vercel.app/) runs the full app with live voice: the UI is served from Vercel's CDN and the API runs as one Vercel function (`scripts/build-vercel.mjs`). Each screen can also be opened with scripted data, no microphone needed:
 
-- **[table-heat.vercel.app](https://table-heat.vercel.app/)** is **preview mode**: the real interface with scripted fixture data, so you can click through every screen without a microphone.
-- **[table-heat.onrender.com](https://table-heat.onrender.com/)** runs the full app with live voice, behind a spending cap. It's on a free server that sleeps when idle, so the first load can take up to a minute.
-
-Useful preview links:
 
 - [`?preview=landing`](https://table-heat.vercel.app/?preview=landing): the scenario picker
 - [`?preview=table`](https://table-heat.vercel.app/?preview=table): a conversation in progress
