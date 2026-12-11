@@ -7,6 +7,7 @@ Table Heat is a voice app for practising hard conversations. You sit down at a h
 You don't need to win the argument. You need to stay seated.
 
 **▶ Live demo (click-through preview): [table-heat.vercel.app](https://table-heat.vercel.app/)**
+
 **🎙 Live voice version: [table-heat.onrender.com](https://table-heat.onrender.com/)**: use Chrome and a headset, and allow the microphone. The first visit can take up to a minute to wake the server. See [About the live demo](#about-the-live-demo).
 
 Built from zero in one day at the [Launch Day Hackathon](https://luma.com/fg1lny5k), Paris, 28 November 2026.
