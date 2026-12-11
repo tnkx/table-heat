@@ -4,7 +4,8 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
-const dataDir = process.env.DATA_DIR ?? join(process.cwd(), ".data");
+// On Vercel only /tmp is writable (and it is per instance).
+const dataDir = process.env.DATA_DIR ?? (process.env.VERCEL ? "/tmp/table-heat" : join(process.cwd(), ".data"));
 const file = join(dataDir, "budget.json");
 
 export const CAP_USD = Number(process.env.SPEND_CAP_USD ?? 45);

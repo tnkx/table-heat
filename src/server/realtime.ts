@@ -35,7 +35,11 @@ export async function mintClientSecret(persona: Persona, lang: Lang): Promise<{ 
       },
     }),
   });
-  if (!res.ok) throw new Error(`realtime secret ${res.status}`);
+  if (!res.ok) {
+    // OpenAI's error message says why (bad key, no model access, no credit). It never contains the key.
+    const why = await res.json().then((b: { error?: { message?: string; code?: string } }) => b.error?.code ?? b.error?.message).catch(() => undefined);
+    throw new Error(`realtime secret ${res.status}${why ? ` (${String(why).replace(/sk-[\w*-]+/g, "sk-…").slice(0, 160)})` : ""}`);
+  }
   const body = (await res.json()) as { value: string; expires_at?: number };
   return { value: body.value, expiresAt: body.expires_at };
 }

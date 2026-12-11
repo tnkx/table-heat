@@ -32,3 +32,6 @@ coverage/
 
 # Local runtime data (sessions, spend ledger)
 .data/
+
+# Vercel build output
+.vercel/

@@ -12,7 +12,8 @@
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --root . --dir src",
-    "backtest": "tsx --env-file-if-exists=.env scripts/backtest.ts"
+    "backtest": "tsx --env-file-if-exists=.env scripts/backtest.ts",
+    "build:vercel": "node scripts/build-vercel.mjs"
   },
   "dependencies": {
     "@hono/node-server": "^1.19.18",

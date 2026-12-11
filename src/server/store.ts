@@ -5,7 +5,8 @@ import { join } from "node:path";
 import { randomUUID } from "node:crypto";
 import type { Lang, LiveTurnResult, PersonaId, TranscriptLine, Verdict } from "../shared/personas.ts";
 
-const dataDir = process.env.DATA_DIR ?? join(process.cwd(), ".data");
+// On Vercel only /tmp is writable (and it is per instance).
+const dataDir = process.env.DATA_DIR ?? (process.env.VERCEL ? "/tmp/table-heat" : join(process.cwd(), ".data"));
 const file = join(dataDir, "store.json");
 
 export interface SceneRecord {
